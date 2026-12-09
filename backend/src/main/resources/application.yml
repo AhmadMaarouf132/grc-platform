@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: grc-platform
+  datasource:
+    url: ${GRC_DB_URL:jdbc:postgresql://localhost:5432/grc}
+    username: ${GRC_DB_USER:grc}
+    password: ${GRC_DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${GRC_OIDC_ISSUER:http://localhost:8180/realms/grc}
+
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+grc:
+  tenant-id: ${GRC_TENANT_ID:00000000-0000-0000-0000-000000000001}
+
+logging:
+  level:
+    root: INFO

@@ -1,0 +1,12 @@
+{
+  "app.title": "Governance, Risk and Compliance Platform",
+  "nav.risks": "Risk register",
+  "nav.units": "Business units",
+  "nav.events": "Events and losses",
+  "nav.audit": "Audit trail",
+  "lang.switch": "العربية",
+  "units.code": "Code",
+  "units.name": "Name",
+  "units.line": "Line of defence",
+  "home.welcome": "Welcome. This is the first version of the platform."
+}

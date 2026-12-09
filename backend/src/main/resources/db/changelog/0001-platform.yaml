@@ -1,0 +1,54 @@
+# Portable types only: this changelog must run on PostgreSQL, Oracle and SQL Server.
+databaseChangeLog:
+  - changeSet:
+      id: 0001-audit-event
+      author: grc
+      changes:
+        - createTable:
+            tableName: audit_event
+            columns:
+              - column: { name: seq, type: BIGINT, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: tenant_id, type: UUID, constraints: { nullable: false } }
+              - column: { name: occurred_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: username, type: VARCHAR(100), constraints: { nullable: false } }
+              - column: { name: source_ip, type: VARCHAR(64) }
+              - column: { name: event_type, type: VARCHAR(60), constraints: { nullable: false } }
+              - column: { name: object_type, type: VARCHAR(60) }
+              - column: { name: object_id, type: VARCHAR(64) }
+              - column: { name: outcome, type: VARCHAR(20), constraints: { nullable: false } }
+              - column: { name: details, type: VARCHAR(4000) }
+              - column: { name: prev_hash, type: VARCHAR(64), constraints: { nullable: false } }
+              - column: { name: hash, type: VARCHAR(64), constraints: { nullable: false } }
+        - createIndex:
+            tableName: audit_event
+            indexName: ix_audit_event_object
+            columns:
+              - column: { name: object_type }
+              - column: { name: object_id }
+
+  - changeSet:
+      id: 0001-business-unit
+      author: grc
+      changes:
+        - createTable:
+            tableName: business_unit
+            columns:
+              - column: { name: id, type: UUID, constraints: { primaryKey: true, nullable: false } }
+              - column: { name: tenant_id, type: UUID, constraints: { nullable: false } }
+              - column: { name: parent_id, type: UUID, constraints: { foreignKeyName: fk_bu_parent, references: business_unit(id) } }
+              - column: { name: code, type: VARCHAR(50), constraints: { nullable: false } }
+              - column: { name: name_ar, type: NVARCHAR(300), constraints: { nullable: false } }
+              - column: { name: name_en, type: NVARCHAR(300), constraints: { nullable: false } }
+              - column: { name: defence_line, type: VARCHAR(10), constraints: { nullable: false } }
+              - column: { name: created_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: created_by, type: VARCHAR(100), constraints: { nullable: false } }
+              - column: { name: updated_at, type: TIMESTAMP WITH TIME ZONE, constraints: { nullable: false } }
+              - column: { name: updated_by, type: VARCHAR(100), constraints: { nullable: false } }
+              - column: { name: version, type: BIGINT, constraints: { nullable: false } }
+              - column: { name: deleted_at, type: TIMESTAMP WITH TIME ZONE }
+        - createIndex:
+            tableName: business_unit
+            indexName: ix_business_unit_tenant_code
+            columns:
+              - column: { name: tenant_id }
+              - column: { name: code }

@@ -1,0 +1,50 @@
+{
+  "realm": "grc",
+  "enabled": true,
+  "displayName": "GRC Platform",
+  "internationalizationEnabled": true,
+  "supportedLocales": ["ar", "en"],
+  "defaultLocale": "ar",
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "rememberMe": false,
+  "loginWithEmailAllowed": false,
+  "passwordPolicy": "length(12) and upperCase(1) and lowerCase(1) and digits(1) and specialChars(1) and passwordHistory(5) and forceExpiredPasswordChange(90) and notUsername",
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "permanentLockout": false,
+  "waitIncrementSeconds": 900,
+  "maxFailureWaitSeconds": 3600,
+  "ssoSessionIdleTimeout": 900,
+  "ssoSessionMaxLifespan": 36000,
+  "accessTokenLifespan": 300,
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA256",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+  "requiredActions": [
+    { "alias": "CONFIGURE_TOTP", "name": "Configure OTP", "providerId": "CONFIGURE_TOTP", "enabled": true, "defaultAction": true, "priority": 10 },
+    { "alias": "UPDATE_PASSWORD", "name": "Update Password", "providerId": "UPDATE_PASSWORD", "enabled": true, "defaultAction": false, "priority": 20 }
+  ],
+  "roles": {
+    "realm": [
+      { "name": "grc-admin", "description": "Platform administrator" },
+      { "name": "risk-manager", "description": "Second line risk manager" },
+      { "name": "auditor", "description": "Internal audit, read-only plus audit trail" },
+      { "name": "grc-user", "description": "First line user: report events, answer RCSA" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "grc-web",
+      "name": "GRC web app",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    }
+  ],
+  "users": []
+}

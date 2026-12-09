@@ -1,0 +1,23 @@
+# Local development stack: PostgreSQL + Keycloak. Not for production.
+# Usage: copy deploy/.env.example to deploy/.env, set the passwords, then `docker compose up -d`.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: grc
+      POSTGRES_USER: grc
+      POSTGRES_PASSWORD: ${GRC_DB_PASSWORD:?set GRC_DB_PASSWORD in deploy/.env}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KC_ADMIN_USER:?set KC_ADMIN_USER in deploy/.env}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?set KC_ADMIN_PASSWORD in deploy/.env}
+    ports: ["127.0.0.1:8180:8080"]
+    volumes: ["./keycloak:/opt/keycloak/data/import:ro"]
+
+volumes:
+  pgdata:
